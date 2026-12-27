@@ -170,7 +170,7 @@ export default function PropertiesSection() {
                     </span>
                   </div>
                   <p className="mt-2 flex items-center gap-1.5 text-[14px] text-sage">
-                    <MapPin size={14} /> {p.location}
+                    <MapPin size={14} /> {p.address || p.location}
                   </p>
                   <div className="mt-4 flex items-center gap-2">
                     <span className="inline-block rounded-full border border-gold/40 px-3 py-1 text-[12px] text-gold">
@@ -182,6 +182,16 @@ export default function PropertiesSection() {
                       </span>
                     )}
                   </div>
+                  {typeof p.lat === "number" && typeof p.lng === "number" && (
+                    <a
+                      href={`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex text-[13px] text-gold underline-offset-4 transition-colors hover:text-gold-light hover:underline"
+                    >
+                      Get directions
+                    </a>
+                  )}
                 </div>
               </div>
             ))}

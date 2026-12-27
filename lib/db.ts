@@ -22,6 +22,7 @@ export type Property = {
   image?: string;
   lat?: number;
   lng?: number;
+  address?: string;
   price?: string;
   isDemo?: boolean;
 };
@@ -51,6 +52,7 @@ type PropertyRow = {
   image: string | null;
   lat: number | null;
   lng: number | null;
+  address: string | null;
   price: string | null;
   is_demo: boolean | null;
 };
@@ -80,6 +82,7 @@ function rowToProperty(row: PropertyRow): Property {
     image: row.image ?? undefined,
     lat: row.lat ?? undefined,
     lng: row.lng ?? undefined,
+    address: row.address ?? undefined,
     price: row.price ?? undefined,
     isDemo: row.is_demo ?? false,
   };
@@ -184,6 +187,7 @@ export async function createProperty(
     image: input.image ?? null,
     lat: input.lat ?? null,
     lng: input.lng ?? null,
+    address: input.address ?? null,
     price: input.price ?? null,
     is_demo: false,
   };
@@ -210,6 +214,7 @@ export async function updateProperty(
   if (input.image !== undefined) patch.image = input.image;
   if (input.lat !== undefined) patch.lat = input.lat;
   if (input.lng !== undefined) patch.lng = input.lng;
+  if (input.address !== undefined) patch.address = input.address;
   if (input.price !== undefined) patch.price = input.price;
 
   const { data, error } = await getSupabase()

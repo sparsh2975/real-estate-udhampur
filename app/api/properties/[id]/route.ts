@@ -32,6 +32,7 @@ export async function PUT(
     image,
     lat,
     lng,
+    address,
     price,
   } = body;
 
@@ -45,6 +46,7 @@ export async function PUT(
   if (typeof image === "string") patch.image = image;
   if (typeof lat === "number" && !Number.isNaN(lat)) patch.lat = lat;
   if (typeof lng === "number" && !Number.isNaN(lng)) patch.lng = lng;
+  if (typeof address === "string") patch.address = address;
   if (typeof price === "string") patch.price = price.trim();
 
   try {

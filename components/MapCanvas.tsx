@@ -19,6 +19,8 @@ import {
 } from "@/lib/googleMaps";
 
 const DEFAULT_CENTER = { lat: 32.916, lng: 75.1419 }; // Udhampur, as a fallback
+const directionsUrl = (lat: number, lng: number) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
 
 const REFERENCE_POINTS = [
   {
@@ -134,12 +136,33 @@ export default function MapCanvas() {
 
   if (!apiKey) {
     return (
-      <div className="flex h-[480px] w-full flex-col items-center justify-center gap-3 border border-gold/25 bg-forest-light/20 px-6 text-center md:h-[560px]">
+      <div className="flex min-h-[300px] w-full flex-col items-center justify-center gap-5 border border-gold/25 bg-forest-light/20 px-6 py-10 text-center md:min-h-[360px]">
         <p className="max-w-md text-[15px] text-sage">
-          The map needs a Google Maps API key to load. Add{" "}
-          <code className="text-gold">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</code>{" "}
-          to your <code className="text-gold">.env.local</code> file — see
-          the README for how to get a free one.
+          The interactive map needs a Google Maps API key. You can still open
+          directions to each project directly in Google Maps:
+        </p>
+        {projects.length > 0 ? (
+          <div className="flex flex-wrap justify-center gap-3">
+            {projects.map((project) => (
+              <a
+                key={project.id}
+                href={directionsUrl(project.lat, project.lng)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-gold/40 px-4 py-2 text-[13px] text-gold transition-colors hover:border-gold hover:text-gold-light"
+              >
+                Directions to {project.name}
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p className="text-[13px] text-sage">
+            Set up a project in the admin panel to show its directions here.
+          </p>
+        )}
+        <p className="text-[12px] text-sage/80">
+          Add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY on the server for the interactive
+          map and address search.
         </p>
       </div>
     );
@@ -161,9 +184,6 @@ export default function MapCanvas() {
       <div className="h-[480px] w-full animate-pulse border border-gold/15 bg-forest-light/40 md:h-[560px]" />
     );
   }
-
-  const directionsUrl = (lat: number, lng: number) =>
-    `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
 
   return (
     <div className="relative h-[480px] w-full overflow-hidden border border-gold/25 md:h-[560px]">
@@ -257,9 +277,21 @@ export default function MapCanvas() {
                     </p>
                     <h4>{p.title}</h4>
                     <p>
-                      {p.location} — {p.status}
+                      {p.address || p.location} — {p.status}
                     </p>
                     {p.price && <p>{p.price}</p>}
+                    {typeof p.lat === "number" &&
+                      typeof p.lng === "number" && (
+                        <div className="info-actions">
+                          <a
+                            href={directionsUrl(p.lat, p.lng)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Get directions
+                          </a>
+                        </div>
+                      )}
                   </div>
                 </InfoWindow>
               )}

@@ -27,10 +27,13 @@ create table if not exists properties (
   image text,
   lat double precision,
   lng double precision,
+  address text,
   price text,
   is_demo boolean default false,
   created_at timestamptz default now()
 );
+
+alter table properties add column if not exists address text;
 
 create index if not exists properties_project_id_idx on properties(project_id);
 

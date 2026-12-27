@@ -31,12 +31,12 @@ export default function PropertyForm({
   );
   const [sizeLabel, setSizeLabel] = useState(initial?.sizeLabel ?? "");
   const [location, setLocation] = useState(initial?.location ?? "");
+  const [address, setAddress] = useState(initial?.address ?? "");
   const [status, setStatus] = useState<Property["status"]>(
     initial?.status ?? "Available"
   );
   const [price, setPrice] = useState(initial?.price ?? "");
   const [image, setImage] = useState(initial?.image ?? "");
-  const [address, setAddress] = useState("");
   const [lat, setLat] = useState(initial?.lat ?? DEFAULT_CENTER.lat);
   const [lng, setLng] = useState(initial?.lng ?? DEFAULT_CENTER.lng);
   const [saving, setSaving] = useState(false);
@@ -62,6 +62,7 @@ export default function PropertyForm({
         image,
         lat,
         lng,
+        address,
       };
       const res = await fetch(
         initial ? `/api/properties/${initial.id}` : "/api/properties",

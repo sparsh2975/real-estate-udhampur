@@ -87,12 +87,23 @@ From `/admin` you can:
   Upload a photo or paste an image path/URL.
 - **Add a plot** — belongs to one of your projects; set its size category,
   a size label, a status (Available/Reserved/Sold), an optional price, a
-  location pin the same way as projects, and a photo.
+  location pin the same way as projects, and a photo. Google Places
+  addresses are saved with the plot and shown with a **Get directions**
+  link on its public card and map marker.
 - **Edit or delete** either, with an inline confirmation before deleting.
 
 Changes appear on the live site immediately — the Properties grid, the
 tappable plot grid above it, its filters, and the Map section's pins all
 read from the same Supabase data, no rebuild needed.
+
+There is no shared demo password in the app. Set a private, unique
+`ADMIN_PASSWORD` in the server's environment variables (and a separate
+random `ADMIN_SESSION_SECRET`) before signing in. Never put either value
+in a public repository or expose it in client-side code.
+
+If you already created the Supabase tables before adding plot addresses,
+re-run the full `supabase/schema.sql` in the Supabase SQL Editor. It safely
+adds the new nullable `properties.address` column to an existing table.
 
 ## 6. Demo data
 

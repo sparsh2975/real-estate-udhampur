@@ -35,6 +35,7 @@ export async function POST(request: NextRequest) {
     image,
     lat,
     lng,
+    address,
     price,
   } = body;
 
@@ -62,6 +63,7 @@ export async function POST(request: NextRequest) {
       image: typeof image === "string" ? image : undefined,
       lat: typeof lat === "number" && !Number.isNaN(lat) ? lat : undefined,
       lng: typeof lng === "number" && !Number.isNaN(lng) ? lng : undefined,
+      address: typeof address === "string" ? address : undefined,
       price: typeof price === "string" ? price.trim() : undefined,
     });
     return NextResponse.json({ property }, { status: 201 });

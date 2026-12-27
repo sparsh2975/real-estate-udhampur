@@ -1,3 +1,5 @@
+import { LogIn } from "lucide-react";
+
 export default function Footer() {
   return (
     <footer className="border-t border-warm-white/10 bg-forest-deep py-10 text-sage">
@@ -15,6 +17,12 @@ export default function Footer() {
           © {new Date().getFullYear()} Real Estate Udhampur. All rights
           reserved.
         </p>
+        <a
+          href="/admin/login"
+          className="inline-flex items-center gap-2 text-[13px] transition-colors hover:text-gold"
+        >
+          <LogIn size={14} /> Admin login
+        </a>
       </div>
     </footer>
   );

@@ -156,9 +156,19 @@ export default function MapCanvas() {
             ))}
           </div>
         ) : (
-          <p className="text-[13px] text-sage">
-            Set up a project in the admin panel to show its directions here.
-          </p>
+          <div className="flex flex-col items-center gap-3">
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=Udhampur%2C%20Jammu%20and%20Kashmir"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-gold/40 px-4 py-2 text-[13px] text-gold transition-colors hover:border-gold hover:text-gold-light"
+            >
+              Directions to Udhampur
+            </a>
+            <p className="text-[13px] text-sage">
+              Add a project in the admin panel to show its exact directions.
+            </p>
+          </div>
         )}
         <p className="text-[12px] text-sage/80">
           Add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY on the server for the interactive
